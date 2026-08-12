@@ -29,12 +29,7 @@ interface CustomerForm {
   followUpDate: string;
   notes: string;
 }
-interface Product {
-  id: number;
-  name: string;
-  currentStock: number;
-  minimumStock: number;
-}
+
 const emptyForm: CustomerForm = {
   name: "",
   mobile: "",
