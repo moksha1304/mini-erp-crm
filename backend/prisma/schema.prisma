@@ -1,0 +1,112 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  name      String
+  email     String    @unique
+  password  String
+  role      Role
+  createdAt DateTime  @default(now())
+  challans  Challan[]
+}
+
+model Customer {
+  id           Int            @id @default(autoincrement())
+  name         String
+  mobile       String
+  email        String?
+  businessName String
+  gstNumber    String?
+  address      String
+  status       CustomerStatus
+  customerType CustomerType
+  followUpDate DateTime?
+  notes        String?
+  challans     Challan[]
+}
+
+model Product {
+  id             Int             @id @default(autoincrement())
+  name           String
+  sku            String          @unique
+  category       String
+  unitPrice      Float
+  currentStock   Int
+  minimumStock   Int
+  warehouse      String
+  challanItems   ChallanItem[]
+  stockMovements StockMovement[]
+}
+
+model StockMovement {
+  id           Int          @id @default(autoincrement())
+  productId    Int
+  quantity     Int
+  movementType MovementType
+  reason       String
+  createdBy    String
+  createdAt    DateTime     @default(now())
+  product      Product      @relation(fields: [productId], references: [id])
+}
+
+model Challan {
+  id          Int           @id @default(autoincrement())
+  challanNo   String        @unique
+  status      ChallanStatus
+  totalQty    Int
+  createdAt   DateTime      @default(now())
+  customerId  Int
+  createdById Int
+  createdBy   User          @relation(fields: [createdById], references: [id])
+  customer    Customer      @relation(fields: [customerId], references: [id])
+  items       ChallanItem[]
+}
+
+model ChallanItem {
+  id          Int     @id @default(autoincrement())
+  challanId   Int
+  productId   Int
+  productName String
+  sku         String
+  quantity    Int
+  unitPrice   Float
+  challan     Challan @relation(fields: [challanId], references: [id])
+  product     Product @relation(fields: [productId], references: [id])
+}
+
+enum Role {
+  ADMIN
+  SALES
+  WAREHOUSE
+  ACCOUNTS
+}
+
+enum CustomerStatus {
+  LEAD
+  ACTIVE
+  INACTIVE
+}
+
+enum CustomerType {
+  RETAIL
+  WHOLESALE
+  DISTRIBUTOR
+}
+
+enum MovementType {
+  IN
+  OUT
+}
+
+enum ChallanStatus {
+  DRAFT
+  CONFIRMED
+  CANCELLED
+}

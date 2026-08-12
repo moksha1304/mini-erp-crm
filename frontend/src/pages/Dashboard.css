@@ -1,0 +1,122 @@
+.dashboard {
+  min-height: 100vh;
+  background: #f4f6f8;
+}
+
+.dashboard-header {
+  background: white;
+  padding: 25px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.dashboard-header p {
+  margin-top: 6px;
+  color: #6b7280;
+}
+
+.user-info span {
+  background: #111827;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.dashboard-content {
+  padding: 40px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card h3 {
+  margin: 0;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+.stat-card p {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 15px 0 0;
+}
+
+.welcome-card {
+  margin-top: 30px;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.welcome-card h2 {
+  margin-top: 0;
+}
+
+.welcome-card p {
+  color: #6b7280;
+}
+.low-stock-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.low-stock-item {
+  padding: 12px;
+  border-left: 4px solid orange;
+  margin-bottom: 12px;
+  background: #fff7ed;
+}
+.low-stock-card {
+  margin-top: 24px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.low-stock-item {
+  margin-top: 12px;
+  padding: 12px;
+
+  background: #fff7ed;
+  border-left: 4px solid orange;
+
+  border-radius: 8px;
+}
+
+.low-stock-item h4 {
+  margin-bottom: 8px;
+}
+.recent-challans-card {
+  margin-top: 24px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.challan-item {
+  margin-top: 12px;
+  padding: 12px;
+  border-left: 4px solid #3b82f6;
+  background: #eff6ff;
+  border-radius: 8px;
+}
