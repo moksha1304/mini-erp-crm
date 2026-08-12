@@ -83,11 +83,11 @@ export const login = async (req: Request, res: Response) => {
         role: user.role,
       },
     });
-  } catch (error) {
-    console.error(error);
+  } catch (error: any) {
+  console.error(error);
 
-    res.status(500).json({
-      message: "Server Error",
-    });
-  }
+  res.status(500).json({
+    error: error.message,
+  });
+}
 };
